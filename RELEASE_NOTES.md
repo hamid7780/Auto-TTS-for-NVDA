@@ -1,15 +1,13 @@
-## What's new in 1.2.1
+## What's new in 1.2.2
 
-Three keyboard shortcuts no longer clash with NVDA's own commands:
+- **Faster typing echo**: typed characters are spoken without the slight delay testers noticed. Auto TTS no longer sets the voice up again after every key press.
+- **Easier troubleshooting**: with diagnostic activity logging on, slow steps are recorded in the log as SLOW lines.
 
-- **NVDA+Alt+Shift+A** turns automatic language switching on or off (was NVDA+Shift+L).
-- **NVDA+Alt+Shift+L** locks or unlocks a language (was NVDA+Alt+L).
-- **NVDA+Alt+Shift+T** says whether Auto TTS is on or locked (was NVDA+Ctrl+T).
-- **NVDA+Alt+A** still opens the settings.
+## Also in 1.2.1
 
-Keys you assigned yourself under Preferences, Input gestures are kept.
+Three keyboard shortcuts no longer clash with NVDA's own commands: NVDA+Alt+Shift+A turns automatic language switching on or off, NVDA+Alt+Shift+L locks or unlocks a language, and NVDA+Alt+Shift+T says whether Auto TTS is on or locked. NVDA+Alt+A still opens the settings.
 
-## Also in 1.2.0 (previous release)
+## Also in 1.2.0
 
 Version 1.2.0 fixes how Auto TTS reads Urdu symbols and honorific signs, and fixes several long-standing bugs:
 

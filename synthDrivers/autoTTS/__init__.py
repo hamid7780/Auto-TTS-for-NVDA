@@ -203,10 +203,14 @@ _SLOW_CALL_MS = 3.0
 def _logIfSlow(what, startedAt, detail=""):
 	elapsed = (time.perf_counter() - startedAt) * 1000.0
 	if elapsed >= _SLOW_CALL_MS:
+		message = f"{what} took {elapsed:.1f} ms {detail}".rstrip()
 		try:
-			log.debug(f"AutoTTS: {what} took {elapsed:.1f} ms {detail}".rstrip())
+			log.debug(f"AutoTTS: {message}")
 		except Exception:
 			pass
+		# Testers' activity logs are where reports of sluggish speech can be traced.
+		if activityLog.isEnabled():
+			activityLog.write("SLOW", message)
 
 
 def _activeAutoTTS():
@@ -285,7 +289,12 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 	description = _("Auto TTS for NVDA")
 
 	supportedSettings = _buildSupportedSettings()
+	# The profile the active child synth is set up for. It survives cancel(): stopping speech
+	# changes no voice or setting, and redoing the setup made every typed key slower.
 	_activePreparedLang = None
+	# The language the last utterance ended in, which neutral text such as digits continues.
+	# cancel() clears it, because what NVDA says after an interruption starts afresh.
+	_continuityLang = None
 	_paused = False
 	_nvdaWords: Optional[frozenset] = None
 
@@ -294,6 +303,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 		self._usedSynths = []
 		self._synth = None
 		self._activePreparedLang: Optional[str] = None
+		self._continuityLang: Optional[str] = None
 		self._paused = False
 		self._nvdaWords: Optional[frozenset] = None
 		self._isSpeaking = False
@@ -671,6 +681,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 		startedAt = time.perf_counter()
 		self._synth = self._getSynth(lang)
 		self._activePreparedLang = lang
+		self._continuityLang = lang
 		_logIfSlow("preparing the voice", startedAt, f"(language {lang})")
 		self._markSynthUsed(self._synth)
 		if self._synth is None:
@@ -989,6 +1000,9 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 			except Exception:
 				pass
 
+		if synth is self._synth:
+			# The settings ring can set the speaking voice up for another profile.
+			self._activePreparedLang = lang
 		return synth
 
 	def speak(self, speechSequence):
@@ -1112,7 +1126,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 					tagMode=sharedConfig.tagMode,
 					useStatisticalDetection=sharedConfig.useStatisticalLanguageDetection,
 					statisticalLanguages=statisticalLanguages,
-					currentLang=self._activePreparedLang,
+					currentLang=self._continuityLang,
 					activeKeyboardLang=self._getActiveKeyboardLanguage() if hasCharacterMode else None,
 					protectedTexts=self._nvdaWords,
 				))
@@ -1268,6 +1282,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 		self._activeMarker = None
 		self._doneSpeakingReceived = False
 		self._activeForwardIndices.clear()
+		self._continuityLang = None
 
 		startedAt = time.perf_counter()
 		used = self._usedSynths
@@ -1280,10 +1295,6 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 				childSynth.cancel()
 			except Exception:
 				pass
-
-		if self._synth is not None:
-			self._synth = None
-			self._activePreparedLang = None
 
 		_logIfSlow("cancel", startedAt, f"({len(used)} synths)")
 

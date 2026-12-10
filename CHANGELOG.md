@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Fixed a slight delay before each typed character is spoken. NVDA stops speech before echoing every key, and Auto TTS then set up the voice from scratch each time, reading every one of its settings and NVDA's configuration again. The voice now stays set up while you type, and only a change of language sets it up again.
+- When diagnostic activity logging is on, any step that takes longer than 3 milliseconds is recorded as a SLOW line, so reports of sluggish speech can be traced.
+
 ## 1.2.1
 
 - Changed three keyboard shortcuts that NVDA 2026.3.1 already uses. Turning automatic language switching on or off is now NVDA+Alt+Shift+A (was NVDA+Shift+L, NVDA's magnifier overview). The language lock is now NVDA+Alt+Shift+L (was NVDA+Alt+L, NVDA's braille scroll rate). The status announcement is now NVDA+Alt+Shift+T (was NVDA+Ctrl+T, NVDA's braille tether). NVDA+Alt+A still opens the settings. Keys you assigned yourself in Input gestures are kept.

@@ -314,9 +314,42 @@ class CancelOnlyStopsUsedSynthsTests(unittest.TestCase):
 		synth = self.makeDriver()
 		child = self.FakeChild()
 		synth._synth = child
+		synth._activePreparedLang = "en"
+		synth._continuityLang = "en"
 		synth.cancel()
 		self.assertEqual(child.cancelled, 1)
-		self.assertIsNone(synth._synth)
+		# Stopping speech changes no voice setting, so the prepared voice is kept for the next
+		# key; only the language a new utterance continues from is forgotten.
+		self.assertIs(synth._synth, child)
+		self.assertEqual(synth._activePreparedLang, "en")
+		self.assertIsNone(synth._continuityLang)
+
+	def test_typing_prepares_the_voice_once(self):
+		# NVDA cancels before echoing every typed key. Setting the voice up again each time
+		# read every child setting and NVDA's config per key.
+		saved = (sharedConfig.languages, sharedConfig.defaultLang)
+		self.addCleanup(setattr, sharedConfig, "languages", saved[0])
+		self.addCleanup(setattr, sharedConfig, "defaultLang", saved[1])
+		sharedConfig.languages = {"en": LanguageVoiceConfig("en", synth="fake")}
+		sharedConfig.defaultLang = "en"
+		synth = self.makeDriver()
+		synth._markerCounter = itertools.count(1_500_000_000)
+		synth._doneSpeakingReceived = False
+		child = self.FakeChild()
+		child.name = "fake"
+		synth._synthCache = {"fake": (child, {})}
+		with mock.patch.object(synth, "_getChildSynthConfig", wraps=synth._getChildSynthConfig) as setup:
+			for key in "abc":
+				synth.cancel()
+				synth.speak([driver.CharacterModeCommand(True), key, driver.CharacterModeCommand(False)])
+		self.assertEqual(setup.call_count, 1)
+		self.assertEqual(len(child.spoken), 3)
+
+		# Setting the same voice up for another profile (the settings ring does) must not
+		# leave the next English key on the fast path with Urdu settings.
+		sharedConfig.languages["ur"] = LanguageVoiceConfig("ur", synth="fake")
+		synth._getSynth("ur")
+		self.assertEqual(synth._activePreparedLang, "ur")
 
 	def test_mixed_utterance_auto_splits_and_routes_to_distinct_synths(self):
 		synth = self.makeDriver()

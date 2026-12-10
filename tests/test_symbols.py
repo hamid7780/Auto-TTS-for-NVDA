@@ -78,7 +78,7 @@ class DriverSymbolTests(unittest.TestCase):
 
 	def test_urdu_after_urdu_keeps_the_urdu_voice(self):
 		# The previous utterance ended in Urdu and NVDA did not cancel in between.
-		self.d._activePreparedLang = "ur"
+		self.d._continuityLang = "ur"
 		self.assertEqual([lang for lang, _text in self.chunks(["یہ اردو ہے"])], ["ur"])
 
 
