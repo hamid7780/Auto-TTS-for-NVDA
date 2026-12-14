@@ -282,8 +282,7 @@ class CancelOnlyStopsUsedSynthsTests(unittest.TestCase):
 		synth._synth = None
 		synth._synthCache = {}
 		synth._usedSynths = []
-		synth._activePreparedLang = None
-		synth._lastPreparedLang = None
+		synth._preparedLangs = {}
 		synth.speechQueue = queue.Queue()
 		synth._activeMarker = None
 		synth._activeChunkId = 0
@@ -314,14 +313,14 @@ class CancelOnlyStopsUsedSynthsTests(unittest.TestCase):
 		synth = self.makeDriver()
 		child = self.FakeChild()
 		synth._synth = child
-		synth._activePreparedLang = "en"
+		synth._preparedLangs = {"fake": "en"}
 		synth._continuityLang = "en"
 		synth.cancel()
 		self.assertEqual(child.cancelled, 1)
 		# Stopping speech changes no voice setting, so the prepared voice is kept for the next
 		# key; only the language a new utterance continues from is forgotten.
 		self.assertIs(synth._synth, child)
-		self.assertEqual(synth._activePreparedLang, "en")
+		self.assertEqual(synth._preparedLangs, {"fake": "en"})
 		self.assertIsNone(synth._continuityLang)
 
 	def test_typing_prepares_the_voice_once(self):
@@ -349,7 +348,31 @@ class CancelOnlyStopsUsedSynthsTests(unittest.TestCase):
 		# leave the next English key on the fast path with Urdu settings.
 		sharedConfig.languages["ur"] = LanguageVoiceConfig("ur", synth="fake")
 		synth._getSynth("ur")
-		self.assertEqual(synth._activePreparedLang, "ur")
+		self.assertEqual(synth._preparedLangs, {"fake": "ur"})
+
+	def test_switching_voices_prepares_each_once(self):
+		# List items alternate between Urdu (Google) and English (Eloquence) names. Each child
+		# keeps its own settings, so switching back must not set it up again.
+		saved = (sharedConfig.languages, sharedConfig.defaultLang)
+		self.addCleanup(setattr, sharedConfig, "languages", saved[0])
+		self.addCleanup(setattr, sharedConfig, "defaultLang", saved[1])
+		sharedConfig.languages = {
+			"en": LanguageVoiceConfig("en", synth="eloquence"),
+			"ur": LanguageVoiceConfig("ur", synth="google"),
+		}
+		sharedConfig.defaultLang = "en"
+		synth = self.makeDriver()
+		english, urdu = self.FakeChild(), self.FakeChild()
+		english.name, urdu.name = "eloquence", "google"
+		synth._synthCache = {"eloquence": (english, {}), "google": (urdu, {})}
+		with mock.patch.object(synth, "_getChildSynthConfig", return_value=None) as setup:
+			for lang in ("en", "ur", "en", "ur", "en"):
+				self.assertIs(synth._getSynth(lang), english if lang == "en" else urdu)
+		self.assertEqual(setup.call_count, 2)
+		synth._preparedLangs = {}  # what a settings change does
+		with mock.patch.object(synth, "_getChildSynthConfig", return_value=None) as setup:
+			synth._getSynth("en")
+		self.assertEqual(setup.call_count, 1)
 
 	def test_mixed_utterance_auto_splits_and_routes_to_distinct_synths(self):
 		synth = self.makeDriver()
@@ -429,18 +452,18 @@ class CancelOnlyStopsUsedSynthsTests(unittest.TestCase):
 		# Start chunk with eloquence
 		synth._startChunk("en", ["English Text"])
 		self.assertEqual(synth._synth, eloquence)
-		self.assertEqual(synth._activePreparedLang, "en")
+		self.assertEqual(synth._preparedLangs.get("eloquence"), "en")
 
 		# Prewarm next synth for Urdu
 		synth._getSynth("ur-pk")
 		# Crucial check: active synth and active prepared language must NOT have changed!
 		self.assertEqual(synth._synth, eloquence)
-		self.assertEqual(synth._activePreparedLang, "en")
+		self.assertEqual(synth._preparedLangs.get("eloquence"), "en")
 
 		# Now start chunk for Urdu: must resolve to Google TTS, NOT Eloquence!
 		synth._startChunk("ur-pk", ["\u0627\u0631\u062f\u0648 \u0645\u062a\u0646"])
 		self.assertEqual(synth._synth, google)
-		self.assertEqual(synth._activePreparedLang, "ur-pk")
+		self.assertEqual(synth._preparedLangs.get("googleTtsForNvda"), "ur-pk")
 
 
 if __name__ == "__main__":

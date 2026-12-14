@@ -4,7 +4,7 @@ Auto TTS is an add-on for the NVDA screen reader. It looks at the text NVDA is a
 
 **[Download the latest release](https://github.com/hamid7780/Auto-TTS-for-NVDA/releases/latest)**
 
-Needs NVDA 2023.3 or newer, 32-bit or 64-bit. Last tested with NVDA 2026.3.1. Free software under the GPL-2.0 license.
+Needs NVDA 2023.3 or newer, 32-bit or 64-bit. Last tested with NVDA 2026.3.2. Free software under the GPL-2.0 license.
 
 ## What it does
 
@@ -45,7 +45,7 @@ The default language is used for text whose language is not clear, and in exclud
 | NVDA+Alt+Shift+L | Lock Auto TTS to one language profile, or unlock it |
 | NVDA+Alt+Shift+T | Say whether Auto TTS is on and whether a language is locked |
 
-You can change these under Preferences, Input gestures, in the Auto TTS category. None of them is used by NVDA 2026.3.1 itself. Before version 1.2.1 the add-on used NVDA+Shift+L, NVDA+Alt+L and NVDA+Ctrl+T, which NVDA also uses for the magnifier overview, the braille scroll rate and the braille tether. If you had assigned your own keys to these commands, they are kept.
+You can change these under Preferences, Input gestures, in the Auto TTS category. None of them is used by NVDA 2026.3.2 itself. Before version 1.2.1 the add-on used NVDA+Shift+L, NVDA+Alt+L and NVDA+Ctrl+T, which NVDA also uses for the magnifier overview, the braille scroll rate and the braille tether. If you had assigned your own keys to these commands, they are kept.
 
 ## Settings
 

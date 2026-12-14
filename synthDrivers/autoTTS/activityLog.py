@@ -19,6 +19,7 @@ except ImportError:
 _MAX_BYTES = 1 * 1024 * 1024           # 1 MB normal log
 _MAX_BYTES_DETAILED = 5 * 1024 * 1024   # 5 MB when 'include the spoken text' is on
 _MAX_TEXT = 400
+_BATCH_SECONDS = 0.5
 
 _lock = threading.Lock()
 _pending = queue.Queue()
@@ -316,6 +317,9 @@ def _writeLines(lines):
 def _writerLoop():
 	while True:
 		lines = [_pending.get()]
+		# Opening the file for every utterance kept the disk, antivirus scanning and any
+		# cloud sync of Documents busy while the user navigated; write at most twice a second.
+		time.sleep(_BATCH_SECONDS)
 		# Write everything queued so far in one file operation.
 		while True:
 			try:

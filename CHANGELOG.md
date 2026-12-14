@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3
+
+- Faster switching between voices: when list items or lines alternate between languages read by different synthesizers, such as Urdu names with Google TTS and English with Eloquence, each synthesizer is no longer set up again every time it takes over. Each one stays set up for its language until a setting changes.
+- The activity log is written to disk at most twice a second instead of after every utterance, so moving quickly through lists no longer keeps the disk, antivirus scanning and cloud sync of the Documents folder busy.
+- Tested with NVDA 2026.3.2.
+
 ## 1.2.2
 
 - Fixed a slight delay before each typed character is spoken. NVDA stops speech before echoing every key, and Auto TTS then set up the voice from scratch each time, reading every one of its settings and NVDA's configuration again. The voice now stays set up while you type, and only a change of language sets it up again.

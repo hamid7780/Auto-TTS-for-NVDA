@@ -428,7 +428,7 @@ class EnhancementsTests(unittest.TestCase):
 			d._activeChunkId = 0
 			d._activeForwardIndices = set()
 			d._voice = "en"
-			d._activePreparedLang = None
+			d._preparedLangs = {}
 			d._getSynth = lambda lang: synthInstance
 
 			# Typing khatma for non-espeak synth (Google TTS, etc.) -> receives expanded 'ختمہ'
@@ -455,7 +455,7 @@ class EnhancementsTests(unittest.TestCase):
 			d._getSynth = lambda lang: espeakInstance
 			d._synth = None
 			d._isSpeaking = False
-			d._activePreparedLang = None
+			d._preparedLangs = {}
 			d.speak([languageDetection.CharacterModeCommand(True), "۔"])
 			self.assertEqual(len(espeakInstance.spokenSequences), 1)
 			text2 = "".join(x for x in espeakInstance.spokenSequences[0] if isinstance(x, str))
@@ -529,7 +529,7 @@ class EnhancementsTests(unittest.TestCase):
 		d._synthCache = {"dummy": (child, {})}
 		d._synth = child
 		d._isSpeaking = False
-		d._activePreparedLang = "en"
+		d._preparedLangs = {"dummy": "en"}
 		d.speechQueue = driver.queue.Queue()
 		d._voice = "en"
 		oldLangs = sharedConfig.languages
@@ -544,7 +544,7 @@ class EnhancementsTests(unittest.TestCase):
 		self.assertFalse(child.terminated)
 		self.assertIn("dummy", d._synthCache)
 		# Prepared states must be reset so updated profile settings take effect immediately
-		self.assertIsNone(d._activePreparedLang)
+		self.assertEqual(d._preparedLangs, {})
 
 	def test_manifest_has_no_changelog_and_release_notes_clean(self):
 		from pathlib import Path

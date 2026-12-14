@@ -91,10 +91,10 @@ class ProsodyRingTests(unittest.TestCase):
 		try:
 			d = driver.SynthDriver.__new__(driver.SynthDriver)
 			d._voice = "ur"
-			d._activePreparedLang = "ur"
+			d._preparedLangs = {"espeak": "ur"}
 			d._set_rate(65)
 			self.assertEqual(sharedConfig.languages["ur"].customRate, 65)
-			self.assertIsNone(d._activePreparedLang)
+			self.assertEqual(d._preparedLangs, {})
 		finally:
 			sharedConfig.languages, sharedConfig.defaultLang, sharedConfig.save = saved
 

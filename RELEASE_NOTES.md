@@ -1,6 +1,12 @@
-## What's new in 1.2.2
+## What's new in 1.2.3
 
-- **Faster typing echo**: typed characters are spoken without the slight delay testers noticed. Auto TTS no longer sets the voice up again after every key press.
+- **Less lag in lists**: when items alternate between languages read by different synthesizers (for example Urdu names with Google TTS and English with Eloquence or IBMTTS), each synthesizer is no longer set up again every time it takes over.
+- **Lighter activity log**: the log is written at most twice a second instead of after every utterance, which keeps the disk, antivirus and Documents cloud sync quiet while you navigate.
+- **Tested with NVDA 2026.3.2.**
+
+## Also in 1.2.2
+
+- **Faster typing echo**: typed characters are spoken without the slight delay testers noticed.
 - **Easier troubleshooting**: with diagnostic activity logging on, slow steps are recorded in the log as SLOW lines.
 
 ## Also in 1.2.1

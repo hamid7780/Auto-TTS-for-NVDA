@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Keyboard commands that NVDA 2026.3.1 assigns to NVDA+modifier+letter, from its user guide
+# Keyboard commands that NVDA 2026.3.2 assigns to NVDA+modifier+letter, from its user guide
 # and the gesture maps in its program files. The add-on store rejects add-ons that reuse them.
 NVDA_COMMANDS = {
 	"nvda+alt+c", "nvda+alt+j", "nvda+alt+k", "nvda+alt+l", "nvda+alt+m", "nvda+alt+r",

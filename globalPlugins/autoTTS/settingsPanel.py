@@ -1604,7 +1604,7 @@ class AutoTTSSettingsPanel(SettingsPanel):
 				if targetLang not in sharedConfig.languages and sharedConfig.languages:
 					targetLang = next(iter(sharedConfig.languages))
 				# Re-apply profiles on the next utterance so changes take effect immediately
-				activeSynth._activePreparedLang = None
+				activeSynth._preparedLangs = {}
 				if hasattr(activeSynth, "_rebindSettingsRing"):
 					activeSynth._rebindSettingsRing()
 				if targetLang and targetLang != getattr(activeSynth, "_voice", None):

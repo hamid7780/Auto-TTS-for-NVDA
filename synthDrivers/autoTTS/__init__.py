@@ -289,9 +289,12 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 	description = _("Auto TTS for NVDA")
 
 	supportedSettings = _buildSupportedSettings()
-	# The profile the active child synth is set up for. It survives cancel(): stopping speech
-	# changes no voice or setting, and redoing the setup made every typed key slower.
-	_activePreparedLang = None
+	# The profile each child synth (by name) was last set up for. Each child keeps its own voice
+	# and settings, so it needs no new setup until another profile uses it or a setting changes;
+	# neither cancel() nor speaking with another child changes them. Redoing the setup made every
+	# typed key, and every switch between English and Urdu items, slower. Never mutated in
+	# place: assigning a new dict keeps this class default empty.
+	_preparedLangs: Dict[str, str] = {}
 	# The language the last utterance ended in, which neutral text such as digits continues.
 	# cancel() clears it, because what NVDA says after an interruption starts afresh.
 	_continuityLang = None
@@ -302,7 +305,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 		self._synthCache: Dict[str, Any] = {}
 		self._usedSynths = []
 		self._synth = None
-		self._activePreparedLang: Optional[str] = None
+		self._preparedLangs = {}
 		self._continuityLang: Optional[str] = None
 		self._paused = False
 		self._nvdaWords: Optional[frozenset] = None
@@ -354,7 +357,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 			pass
 
 		self._synth = None
-		self._activePreparedLang = None
+		self._preparedLangs = {}
 		self._isSpeaking = False
 		sharedConfig.flushPendingSave()
 
@@ -377,7 +380,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 	def loadSettings(self, onlyChanged=False):
 		"""Loads AutoTTS settings from NVDA config and refreshes profile routing without destroying cached synths."""
 		sharedConfig.load()
-		self._activePreparedLang = None
+		self._preparedLangs = {}
 
 		try:
 			systemLang = languageHandler.getLanguage().split("_")[0]
@@ -453,7 +456,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 			sharedConfig.setLanguageConfig(langConfig, saveLater=True)
 			# Re-apply the profile on the next utterance; the fast path in _getSynth
 			# would otherwise keep speaking with the old value.
-			self._activePreparedLang = None
+			self._preparedLangs = {}
 			return
 
 		synth = self._getSettingsSynth(settingsLang)
@@ -680,7 +683,6 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 		self._activeLanguage = lang
 		startedAt = time.perf_counter()
 		self._synth = self._getSynth(lang)
-		self._activePreparedLang = lang
 		self._continuityLang = lang
 		_logIfSlow("preparing the voice", startedAt, f"(language {lang})")
 		self._markSynthUsed(self._synth)
@@ -913,16 +915,12 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 			if not synthName or synthName in VIRTUAL_SYNTHS:
 				synthName = "espeak"
 
-		# Fast path: if the currently active synth is already prepared for this
-		# exact language profile, skip config reads and property checks entirely.
-		# This avoids touching the synth at all between consecutive same-language
-		# chunks which is critical for ETI Eloquence 16kHz stability.
-		if (
-			self._activePreparedLang == lang
-			and self._synth is not None
-			and getattr(self._synth, "name", "") == synthName
-		):
-			return self._synth
+		# Fast path: a child already set up for this exact profile is used as it is, without
+		# config reads or property checks. Touching the synth as little as possible is also
+		# critical for ETI Eloquence 16kHz stability.
+		cached = self._synthCache.get(synthName)
+		if cached is not None and self._preparedLangs.get(synthName) == lang:
+			return cached[0]
 
 		synth = self._getSynthByName(synthName)
 		if synth is None:
@@ -1000,9 +998,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 			except Exception:
 				pass
 
-		if synth is self._synth:
-			# The settings ring can set the speaking voice up for another profile.
-			self._activePreparedLang = lang
+		self._preparedLangs = {**self._preparedLangs, synthName: lang}
 		return synth
 
 	def speak(self, speechSequence):
@@ -1347,5 +1343,5 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 			self._voice = voice
 			sharedConfig.defaultLang = voice
 			if changed:
-				self._activePreparedLang = None
+				self._preparedLangs = {}
 				sharedConfig.scheduleSave()
