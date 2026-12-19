@@ -544,6 +544,154 @@ def _disambiguate_shared_script(
 	return None
 
 
+# Small, conservative lists of common language-specific words. Shared words
+# (e.g. "вода", "папка", "документ", "так") are deliberately excluded.
+_UK_RU_WORD_RE = re.compile(r"[а-яіїєґё]+", re.IGNORECASE)
+_UK_DISTINCT_WORDS = frozenset("""
+що щоб якщо як який яка яке яких якого якому цього чому
+також лише тож хоча наче саме вже ще майже тамтешнє зараз щойно
+багато забагато трохи дуже завжди разом окремо напевно проте однак
+додаток додатка додатки додатком застосунок застосунку пошук
+поточна поточне поточного поточну початково початкова початкове
+скасувати зберегти завантажити надіслати показати обрати
+натиснути натискайте натискаючи перемкнути увімкнути вимкнути
+закрити запустити останню останнього попередню наступну
+потрібно неможливо користувач користувача користувачем
+працювати працював працювала працюють
+гарна гарний гарного добре погано ласкаво дякую перепрошую
+рахунок помилка помилок дозволено заборонено знайдено збережено
+успішно завершення повідомлень обрано позначено
+порожньо порожня порожню порожнього чернетка чернетки
+група отримано отримати отримав вогонь справи
+""".split())
+_RU_DISTINCT_WORDS = frozenset("""
+что чтобы если какой какая какое каких которого которому этого почему
+также только хотя будто уже еще почти здесь сейчас всегда вместе
+отдельно наверное однако пожалуйста сегодня вчера немного
+много приложение приложения приложений приложением поиск текущая
+текущее текущего текущую начальная начальное настройки настройка
+отменить сохранить сохраните сохранено загрузить загрузка отправить
+показать выбрать нажать нажмите переключить включить выключить
+закройте закрыть повторить последнюю последнего
+предыдущую следующую необходимо невозможно пользователь пользователя
+пользователем работает работал работала работают работать хорошо
+плохо спасибо извините ошибка ошибок запрещено
+успешно завершена завершен завершение сообщение сообщений выбрано
+отмечено пустая пустую пустого черновик черновики
+привет как здравствуйте добрый доброе дополнение есть группа получено
+""".split())
+
+
+def _uk_ru_evidence(text):
+	"""Return decisive letter/lexical evidence without guessing with FastText."""
+	letters = unicodedata.normalize("NFC", text.lower())
+	uk = any(ch in letters for ch in "іїєґ")
+	ru = any(ch in letters for ch in "ыэъё")
+	if uk != ru:
+		return "uk" if uk else "ru"
+	if uk and ru:
+		return None
+	words = _UK_RU_WORD_RE.findall(letters)
+	uk = any(w in _UK_DISTINCT_WORDS or w.endswith(("ння", "ття")) for w in words)
+	ru = any(w in _RU_DISTINCT_WORDS for w in words)
+	return ("uk" if uk else "ru") if uk != ru else None
+
+
+def _uk_ru_clause_units(clause, fallback):
+	"""Keep context across commas unless independently supported languages differ.
+
+	UI utterances often concatenate message content, status and time using commas.
+	Split only at existing punctuation, not every word; ambiguous adjacent pieces
+	inherit agreeing evidence, otherwise the configured fallback. Preserve text.
+	"""
+	parts = []
+	start = 0
+	for match in re.finditer(r",\s+", clause):
+		parts.append(clause[start:match.end()])
+		start = match.end()
+	parts.append(clause[start:])
+	if len(parts) < 2:
+		return [clause]
+	evidence = [_uk_ru_evidence(part) for part in parts]
+	if not {"uk", "ru"}.issubset(set(evidence)):
+		return [clause]
+	# Assign ambiguous parts with the context on either side, never by a lone
+	# statistical guess. Group same-language neighbors for full-clause detection.
+	right = [None] * len(parts)
+	nextBase = None
+	for i in range(len(parts) - 1, -1, -1):
+		right[i] = nextBase
+		if evidence[i]:
+			nextBase = evidence[i]
+	units = []
+	left = None
+	previous = None
+	for i, part in enumerate(parts):
+		base = evidence[i]
+		if base:
+			left = base
+		else:
+			base = (left or right[i] or fallback) if not (left and right[i] and left != right[i]) else fallback
+		if units and previous == base:
+			units[-1] += part
+		else:
+			units.append(part)
+		previous = base
+	return units
+
+
+def _uk_ru_target(text, candidates, fallback, detector, useStatistics, characterMode=False, keyboardLang=None):
+	"""Resolve Ukrainian/Russian text as a unit, before splitting it into words.
+
+	Letter evidence is reliable only when these are the enabled Cyrillic languages.
+	Ambiguous short text uses the configured fallback rather than a random guess.
+	"""
+	if characterMode:
+		return candidates.get(get_base_language(keyboardLang), fallback) if keyboardLang else fallback
+	if not useStatistics:
+		return fallback
+	letters = text.lower()
+	ukEvidence = any(ch in letters for ch in "іїєґ")
+	ruEvidence = any(ch in letters for ch in "ыэъё")
+	if ukEvidence and not ruEvidence and "uk" in candidates:
+		return candidates["uk"]
+	if ruEvidence and not ukEvidence and "ru" in candidates:
+		return candidates["ru"]
+	# When Ukrainian is the configured fallback, a wrong Russian prediction is
+	# more disruptive than retaining Ukrainian for a genuinely ambiguous fragment.
+	# Use conservative lexical evidence before the model, and require stronger
+	# statistical evidence for longer text without distinctive letters or words.
+	if get_base_language(fallback) == "uk" and "ru" in candidates:
+		words = _UK_RU_WORD_RE.findall(unicodedata.normalize("NFC", letters))
+		ukWords = any(word in _UK_DISTINCT_WORDS or word.endswith(("ння", "ття")) for word in words)
+		ruWords = any(word in _RU_DISTINCT_WORDS for word in words)
+		if not (ukEvidence and ruEvidence):
+			if ukWords and not ruWords:
+				return candidates["uk"]
+			if ruWords and not ukWords:
+				return candidates["ru"]
+		# Short or conflicting fragments without decisive evidence use Ukrainian.
+		if len(words) < 5 or sum(map(len, words)) < 25 or (ukWords and ruWords):
+			return fallback
+		if statisticalDetection._prepare_text(text):
+			if detector is not None:
+				result = detector(text, candidates)
+			else:
+				result = statisticalDetection.detect_language(
+					text, candidates, minimumConfidence=0.93, minimumMargin=0.35,
+				)
+			if result in candidates.values():
+				return result
+		return fallback
+	# Other configured fallback languages retain the original model policy.
+	if len(candidates) > 1 and statisticalDetection._prepare_text(text):
+		detect = detector or statisticalDetection.detect_language
+		result = detect(text, candidates)
+		if result in candidates.values():
+			return result
+	return fallback
+
+
 def _statistical_target(
 	text: str,
 	script: Optional[str],
@@ -622,6 +770,17 @@ def addDetectedLanguageCommands(
 	"""
 	if scriptSettings is None:
 		scriptSettings = dict(DEFAULT_SCRIPT_MAPPINGS)
+
+	# Do not impose Ukrainian/Russian rules on other Cyrillic languages.
+	cyrillicCandidates = statisticalDetection.languages_for_script(statisticalLanguages or {}, "Cyrillic")
+	ukRuMode = "uk" in cyrillicCandidates and set(cyrillicCandidates) <= {"uk", "ru"}
+	if ukRuMode:
+		scriptSettings = dict(scriptSettings)  # never overwrite the user's stored mapping
+		mapped = scriptSettings.get("Cyrillic", "ru")
+		if get_base_language(defaultLang) == "uk" or "ru" not in cyrillicCandidates:
+			scriptSettings["Cyrillic"] = cyrillicCandidates["uk"]
+		elif get_base_language(mapped) in cyrillicCandidates:
+			scriptSettings["Cyrillic"] = cyrillicCandidates[get_base_language(mapped)]
 
 	arabicCandidates = arabic_script_candidates(statisticalLanguages)
 	curLang = currentLang or defaultLang
@@ -748,7 +907,13 @@ def addDetectedLanguageCommands(
 					counts[candidate] = counts.get(candidate, 0) + 1
 
 				targetLang = max(counts, key=counts.get) if counts else curLang
-				if itemUsesStatistics and not characterModeActive and len(unit.strip()) > 2:
+				cyrillicText = " ".join(r for t, r in _split_by_char_type(unit, protectMathSymbols) if t == "Cyrillic") if ukRuMode else ""
+				if cyrillicText and targetLang == scriptSettings.get("Cyrillic"):
+					targetLang = _uk_ru_target(
+						cyrillicText, cyrillicCandidates, targetLang, statisticalDetector,
+						itemUsesStatistics, characterModeActive, activeKeyboardLang,
+					)
+				elif itemUsesStatistics and not characterModeActive and len(unit.strip()) > 2:
 					unitScript = _single_text_script(unit, protect_math=protectMathSymbols)
 					statisticalTarget = _statistical_target(
 						unit,
@@ -774,13 +939,17 @@ def addDetectedLanguageCommands(
 		segments = []
 		clauses = re.findall(r".*?(?:[.!?。！？۔؟;:]+(?:\s+|$)|\n|$)", item)
 		clauses = [clause for clause in clauses if clause]
+		# Keep other scripts, character mode, protected UI words, and explicit
+		# sentence/line modes unchanged. Only split mixed Ukrainian/Russian clauses.
+		if ukRuMode and "ru" in cyrillicCandidates and itemUsesStatistics and not characterModeActive and get_base_language(defaultLang) == "uk":
+			clauses = [unit for clause in clauses for unit in _uk_ru_clause_units(clause, "uk")]
 
 		for clause in clauses:
 			clauseScript = _single_text_script(clause, protect_math=protectMathSymbols)
 			unicodeFallback = scriptSettings.get(clauseScript, curLang) if clauseScript else curLang
 			clauseTarget = None
 			arabicHandledByLetters = smartUrduArabic and clauseScript == "Arabic"
-			if itemUsesStatistics and not characterModeActive and len(clause.strip()) > 2 and not arabicHandledByLetters:
+			if itemUsesStatistics and not characterModeActive and len(clause.strip()) > 2 and not arabicHandledByLetters and not (ukRuMode and clauseScript == "Cyrillic"):
 				clauseTarget = _statistical_target(
 					clause,
 					clauseScript,
@@ -800,6 +969,18 @@ def addDetectedLanguageCommands(
 				lastPos = end
 			clauseSegments.extend(_split_by_char_type(clause[lastPos:], protectMathSymbols))
 
+			# A Cyrillic clause may also contain Latin product names such as NVDA.
+			# Resolve its Cyrillic words together, not one at a time.
+			cyrillicTarget = None
+			if ukRuMode:
+				cyrillicText = " ".join(t for st, t in clauseSegments if st == "Cyrillic")
+				if cyrillicText:
+					cyrillicTarget = _uk_ru_target(
+						clause if clauseScript == "Cyrillic" else cyrillicText,
+						cyrillicCandidates, scriptSettings.get("Cyrillic", defaultLang),
+						statisticalDetector, itemUsesStatistics, characterModeActive, activeKeyboardLang,
+					)
+
 			# Arabic-script words: decide the clause from all its words together, then let
 			# only a run with real evidence (a quoted Arabic phrase) take another language.
 			arabicTargets = {}
@@ -812,9 +993,9 @@ def addDetectedLanguageCommands(
 				for i, wordBase in zip(arabicIndexes, wordBases):
 					arabicTargets[i] = arabicProfile(clauseBase if wordBase == fallback else wordBase)
 			for i, (stype, stext) in enumerate(clauseSegments):
-				segments.append((stype, stext, clauseScript, clauseTarget, arabicTargets.get(i)))
+				segments.append((stype, stext, clauseScript, clauseTarget, arabicTargets.get(i), cyrillicTarget))
 
-		for stype, stext, clauseScript, clauseTarget, arabicTarget in segments:
+		for stype, stext, clauseScript, clauseTarget, arabicTarget, cyrillicTarget in segments:
 			if stype in ("space", "punct", "Common", "Inherited"):
 				if characterModeActive and activeKeyboardLang and stype != "space":
 					targetLang = activeKeyboardLang
@@ -879,6 +1060,8 @@ def addDetectedLanguageCommands(
 				else:
 					arabic_lang = scriptSettings.get("Arabic", "ur") if scriptSettings else "ur"
 					targetLang = arabic_lang if arabic_lang in ARABIC_SCRIPT_LANGS else "ur"
+			elif stype == "Cyrillic" and cyrillicTarget:
+				targetLang = cyrillicTarget
 			elif clauseTarget and clauseScript == stype:
 				targetLang = clauseTarget
 			elif stype == "Latin" and (characterModeActive or len(stext.strip()) <= 2):
