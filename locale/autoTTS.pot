@@ -1,0 +1,791 @@
+# Translations template for Auto TTS for NVDA.
+# Copyright (C) 2026 Raja Hamid
+# This file is distributed under the same license as the Auto TTS for NVDA project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Auto TTS for NVDA 1.2.3\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-19 06:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: globalPlugins/autoTTS/__init__.py:347
+#, python-brace-format
+msgid " Locked to {lang}."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:532
+msgid "&Add Process"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1211
+msgid "&Add Profile..."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1158
+msgid "&Date reading format:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1215
+msgid "&Edit..."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1095
+msgid "&Enable Automatic Language Switching"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:666
+msgid "&Enable this language profile for automatic switching"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:524
+msgid "&Excluded Application Processes:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1195
+msgid "&Excluded Applications (Auto-Bypass)..."
+msgstr ""
+
+#: synthDrivers/autoTTS/__init__.py:196
+msgid "&Language lock"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:634
+msgid "&Language:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1174
+msgid "&Large numbers format:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1119
+msgid "&Math reading language:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1150
+msgid "&Mobile phone number pattern:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1142
+msgid "&Numbers reading voice / language:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1189
+msgid "&Open Log Folder..."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1166
+msgid "&Other numbers format:"
+msgstr ""
+
+#: synthDrivers/autoTTS/__init__.py:181 synthDrivers/autoTTS/__init__.py:191
+msgid "&Pitch"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1114
+msgid "&Protect math symbols and formulas from normal language switching"
+msgstr ""
+
+#: synthDrivers/autoTTS/__init__.py:176 synthDrivers/autoTTS/__init__.py:190
+msgid "&Rate"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:534 globalPlugins/autoTTS/settingsPanel.py:1219
+msgid "&Remove"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:662
+msgid "&Send language information to synthesizer"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:649
+msgid "&TTS Engine:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:703
+msgid "&Test Speech"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1099
+msgid "&Use Unicode-based language detection"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:680
+msgid "&Use custom rate, pitch and volume (overrides TTS/profile defaults)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:656
+msgid "&Voice:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1450
+#, python-brace-format
+msgid "A profile for {lang} already exists. Do you want to overwrite it?"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:591
+msgid "Add Language Profile"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:120
+msgid "Afrikaans"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:121
+msgid "Albanian (Shqip)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1579
+msgid "All Auto TTS settings have been reset to defaults."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:243
+msgid "Always Arabic (ar)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:241
+msgid "Always English (en)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:244
+msgid "Always Hindi (hi)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:242
+msgid "Always Urdu (ur)"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:339
+msgid "Announces Auto TTS status and active language lock"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:122
+msgid "Arabic (العربية)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1561
+msgid ""
+"Are you sure you want to reset ALL language profiles and settings to defaults?\n"
+"This will remove all configured profiles."
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:112
+msgid "Auto &TTS Settings..."
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:92 globalPlugins/autoTTS/__init__.py:260
+#: globalPlugins/autoTTS/__init__.py:269 globalPlugins/autoTTS/__init__.py:321
+#: globalPlugins/autoTTS/__init__.py:340
+msgid "Auto TTS"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1309 globalPlugins/autoTTS/settingsPanel.py:1333
+msgid "Auto TTS Profile Pack (*.autotts;*.json)|*.autotts;*.json"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:235
+msgid "Auto TTS Setup"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:275
+msgid "Auto TTS disabled"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:275
+msgid "Auto TTS enabled"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1084 synthDrivers/autoTTS/__init__.py:289
+msgid "Auto TTS for NVDA"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:349
+#, python-brace-format
+msgid "Auto TTS for NVDA: {status}.{lockInfo}"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1316
+msgid "Auto TTS settings and profiles exported successfully."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1343
+msgid "Auto TTS settings and profiles imported successfully."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:123
+msgid "Azerbaijani (Azərbaycan)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:124
+msgid "Bengali (বাংলা)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:125
+msgid "Bulgarian (Български)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:548 globalPlugins/autoTTS/settingsPanel.py:712
+msgid "Cancel"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1507
+msgid "Cannot Remove"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1506
+msgid "Cannot remove the default profile. Set another profile as default first."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:126
+msgid "Catalan (Català)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:127
+msgid "Chinese (中文)"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:113
+msgid "Configure Auto TTS automatic language detection, profiles, and synthesizers."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1200
+msgid "Configured Language Profiles:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:128
+msgid "Croatian (Hrvatski)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:254
+msgid "Current speaking language"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:239
+msgid "Current speaking language (Contextual)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:129
+msgid "Czech (Čeština)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:130
+msgid "Danish (Dansk)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:273
+msgid "Day Month Year digits (e.g. 20 11 2026)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:271
+msgid "Day Month name Year (e.g. 20 November 2026)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1417
+msgid "Default"
+msgstr ""
+
+#: synthDrivers/autoTTS/__init__.py:171 synthDrivers/autoTTS/__init__.py:189
+msgid "Default &voice"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:264 globalPlugins/autoTTS/settingsPanel.py:270
+#: globalPlugins/autoTTS/settingsPanel.py:278
+msgid "Default (Use synthesizer reading)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:240
+msgid "Default / Fallback language"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:284
+msgid "Default / Western system (Million, Billion)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:447 globalPlugins/autoTTS/settingsPanel.py:598
+#: globalPlugins/autoTTS/settingsPanel.py:657 globalPlugins/autoTTS/settingsPanel.py:815
+#: globalPlugins/autoTTS/settingsPanel.py:826 globalPlugins/autoTTS/settingsPanel.py:832
+#: globalPlugins/autoTTS/settingsPanel.py:1425
+msgid "Default Voice"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:255
+msgid "Default language profile"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:259
+msgid "Detect from text even when the document language tag is wrong"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:344
+msgid "Disabled"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1126
+msgid "Document &language tags:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:131
+msgid "Dutch (Nederlands)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1237
+msgid "E&xport Settings..."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:591
+msgid "Edit Language Profile"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1181
+msgid "Enable diagnostic activity &logging (Auto TTS log.txt)"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:344
+msgid "Enabled"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:132
+msgid "English"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1023
+msgid "Enter a valid BCP-47 language code, for example en, sw-KE, fil-PH or ckb-IQ."
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:314
+msgid "Error opening language lock dialog."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:133
+msgid "Estonian (Eesti)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:504
+msgid "Excluded Applications (Auto-Bypass)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1308
+msgid "Export Auto TTS Profile Pack"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1317
+msgid "Export Successful"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:134
+msgid "Finnish (Suomi)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:135
+msgid "French (Français)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:136
+msgid "Georgian (ქართული)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:137
+msgid "German (Deutsch)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:138
+msgid "Greek (Ελληνικά)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:266
+msgid "Grouped digits (e.g. 0300 1234567)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:280
+msgid "Grouped in clusters of 3 digits (e.g. 1 000 000)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:139
+msgid "Gujarati (ગુજરાતી)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:140
+msgid "Hebrew (עברית)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:141
+msgid "Hindi (हिन्दी)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:142
+msgid "Hungarian (Magyar)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1241
+msgid "I&mport Settings..."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:143
+msgid "Icelandic (Íslenska)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1332
+msgid "Import Auto TTS Profile Pack"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1344
+msgid "Import Successful"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:517
+msgid ""
+"In excluded applications (e.g. code editors, command prompts), Auto TTS\n"
+"bypasses language switching and reads all text using your default voice."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1185
+msgid "Include spoken &text in log (Privacy warning: spoken text is written to disk)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:285
+msgid "Indian numbering system (Lakh, Crore)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:279
+msgid "Individual spaced digits (e.g. 1 2 3 4)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:144
+msgid "Indonesian (Bahasa Indonesia)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1024
+msgid "Invalid language code"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:145
+msgid "Italian (Italiano)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:146
+msgid "Japanese (日本語)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:147
+msgid "Kannada (ಕನ್ನಡ)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:148
+msgid "Korean (한국어)"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:327
+msgid "Language lock disabled. Automatic switching resumed."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:639
+msgid "Language or BCP-47 code"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:149
+msgid "Latvian (Latviešu)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:250
+msgid "Line Level (Switches on new lines)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:150
+msgid "Lithuanian (Lietuvių)"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:69
+msgid "Lock Auto TTS Language"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:306
+#, python-brace-format
+msgid "Locked to {lang}. Press NVDA+Alt+Shift+L again to unlock."
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:320
+msgid "Locks Auto TTS to a single language profile or unlocks it"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:151
+msgid "Malay (Bahasa Melayu)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:152
+msgid "Malayalam (മലയാളം)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:153
+msgid "Marathi (मराठी)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:272
+msgid "Month name Day, Year (e.g. November 20, 2026)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:671
+msgid "NVDA &Profile (for rate/pitch/volume):"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:673
+msgid "NVDA Profile"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:154
+msgid "Nepali (नेपाली)"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:292
+msgid "No enabled Auto TTS language profiles are configured."
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:155
+msgid "Norwegian (Norsk)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:545 globalPlugins/autoTTS/settingsPanel.py:709
+msgid "OK"
+msgstr ""
+
+#: synthDrivers/autoTTS/__init__.py:1319
+msgid "Off, switch automatically"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:259
+msgid "Opens the Auto TTS settings dialog directly"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:159
+msgid "Pashto (پښتو)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:160
+msgid "Persian (فارسی)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:690
+msgid "Pi&tch:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:691
+msgid "Pitch"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:161
+msgid "Polish (Polski)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:162
+msgid "Portuguese (Português)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1451
+msgid "Profile Exists"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:156 globalPlugins/autoTTS/settingsPanel.py:314
+msgid "Punjabi (Gurmukhi) (ਪੰਜਾਬੀ)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:157 globalPlugins/autoTTS/settingsPanel.py:316
+msgid "Punjabi (Shahmukhi) (پنجابی)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:685
+msgid "Ra&te:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:686
+msgid "Rate"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1517
+msgid "Remove Profile"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1516
+#, python-brace-format
+msgid "Remove profile for {lang}?"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1227
+msgid "Reset A&ll"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1563
+msgid "Reset All Settings"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:163
+msgid "Romanian (Română)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:164
+msgid "Russian (Русский)"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:67
+msgid ""
+"Select a language profile to lock Auto TTS into.\n"
+"All text will be read with this voice until you press NVDA+Alt+Shift+L again:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:249
+msgid "Sentence / Clause Level (Switches on clauses & sentences)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:165
+msgid "Serbian (Српски)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1223
+msgid "Set as &Default"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:166
+msgid "Sindhi (سنڌي)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:167
+msgid "Sinhala (සිංහල)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:168
+msgid "Slovak (Slovenčina)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:169
+msgid "Slovenian (Slovenščina)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1110
+msgid "Smart &Arabic/Urdu automatic separation (Quran/Tashkeel detection)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1105
+msgid "Smart same-&script language detection (bundled FastText, offline)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:265
+msgid "Spaced digits (e.g. 0 3 0 0)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:170
+msgid "Spanish (Español)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:171
+msgid "Swahili (Kiswahili)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:172
+msgid "Swedish (Svenska)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1134
+msgid "Switching &granularity:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:651
+msgid "TTS Engine"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:173
+msgid "Tamil (தமிழ்)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:174
+msgid "Telugu (తెలుగు)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:175
+msgid "Thai (ไทย)"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:268
+msgid "Toggles Auto TTS automatic language switching on and off"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:260
+msgid "Trust document language tags when they are present"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:176
+msgid "Turkish (Türkçe)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:177
+msgid "Ukrainian (Українська)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:178
+msgid "Urdu (اردو)"
+msgstr ""
+
+#: synthDrivers/autoTTS/__init__.py:186 synthDrivers/autoTTS/__init__.py:192
+msgid "V&olume"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:179
+msgid "Vietnamese (Tiếng Việt)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:695
+msgid "Vo&lume:"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:657
+msgid "Voice"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:696
+msgid "Volume"
+msgstr ""
+
+#: globalPlugins/autoTTS/__init__.py:233
+msgid ""
+"Welcome to Auto TTS for NVDA!\n"
+"\n"
+"Would you like to open Auto TTS settings now to configure your language profiles and synthesizers?"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:158
+msgid "Western Punjabi (Shahmukhi) (پنجابی)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:248
+msgid "Word-by-Word (Default - switches on every word)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:274
+msgid "Year Month Day digits (e.g. 2026 11 20)"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1389
+msgid "[Default] "
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1391
+msgid "[Disabled] "
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:328
+msgid "[None - Use TTS default settings]"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:300
+msgid "[Use NVDA Default Synthesizer]"
+msgstr ""
+
+#: globalPlugins/autoTTS/settingsPanel.py:1547
+#, python-brace-format
+msgid "{lang} is now the default language."
+msgstr ""
